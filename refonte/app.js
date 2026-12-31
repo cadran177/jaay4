@@ -32,7 +32,7 @@ const zq=()=>S.zones.size?'&z='+encodeURIComponent(zStr(S.zones)):'';
 {const _rs=renderShell;renderShell=function(){_rs();const lb=$('#lbar');if(lb)lb.remove();
  $('#betaBar').textContent=TT('Version bêta : les paiements sont simulés et vos annonces restent sur cet appareil.','Beta version: payments are simulated and your ads stay on this device.');
  $('#utarifs').textContent=innerWidth<700?TT('Options Pro offertes','Free Pro options'):TT('Options Pro offertes au lancement','Pro options free at launch');
- $('#hf1').textContent=TT('Mes','My');$('#hf2').textContent=TT('Favoris','Favourites');$('#sellLbl').textContent=TT('Vendre','Sell');
+ $('#hf1').textContent=TT('Mes','My');$('#hf2').textContent=TT('Favoris','Favourites');$('#sellLbl').textContent=TT('Déposer une annonce','Post an ad');
  $('#hq').placeholder=innerWidth<700?TT('Que cherchez-vous ?','What are you looking for?'):TT('Rechercher une voiture, une villa, un téléphone…','Search for a car, a villa, a phone…');
  $('#cbar').innerHTML=`<button type="button" class="allcat" id="allcat">${ic('tout')}<span>${TT('Tout voir','See all')}</span></button>`+CATS.map(c=>`<a href="#/s?c=${c.k}" data-k="${c.k}">${ico(c.e)}<span>${court(c)}</span></a>`).join('');
  $('#megaIn').innerHTML=`<div class="mesp"><h4>${TT('Les espaces Jaay4','Jaay4 spaces')}</h4>${ESPACES().map(e=>`<a href="${e[0]}">${ic(e[1])}${e[2]}</a>`).join('')}</div><div class="mcol">${CATS.map(c=>`<div><h4 data-go="#/s?c=${c.k}">${ico(c.e)}${esc(Lg(c.n))}</h4>${c.s.map(s=>`<a href="#/s?c=${c.k}&sub=${s[0]}">${esc(Lg(s[1]))}</a>`).join('')}</div>`).join('')}</div>`;
@@ -42,19 +42,16 @@ const zq=()=>S.zones.size?'&z='+encodeURIComponent(zStr(S.zones)):'';
 function stripActif(){const k=S.route==='s'&&SP?SP.get('c'):null;$$('#cbar a').forEach(a=>{const on=a.dataset.k===k;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');});}
 {const _r=render;render=function(){_r();stripActif();entete();};}
 
-/* ---------- compte, panier ---------- */
+/* ---------- compte ---------- */
 function entete(){const u=$('#userSlot');if(!u)return;const n=DB.user?DB.user.name.split(' ')[0]:'';u.innerHTML=`<small>${n?TT('Bonjour, ','Hi, ')+esc(n):TT('Se connecter','Sign in')}</small><b>${TT('Compte','Account')}</b>`;
- let q=0,t=0;for(const s in DB.cart||{})for(const id in DB.cart[s]){const a=byId(id);if(a){q+=DB.cart[s][id];t+=a.p*DB.cart[s][id];}}$('#cartN').textContent=q;$('#cartT').textContent=fmt(t);$('#hcart').classList.toggle('vide',!q);}
-{const _b=badges;badges=function(){_b();entete();};const _c=cartFab;cartFab=function(){_c();const b=$('#cartFab');if(b)b.remove();entete();};}
+}
+{const _b=badges;badges=function(){_b();entete();};}
 const fermer=()=>{$('#amenu').classList.add('hide');$('#accBtn').setAttribute('aria-expanded','false');};
 $('#accBtn').addEventListener('click',e=>{e.stopPropagation();const m=$('#amenu'),h=!m.classList.contains('hide');if(h){fermer();return;}
  m.innerHTML=(DB.user?'':`<button type="button" class="btn y" data-login>${TT('Se connecter ou créer un compte','Sign in or create an account')}</button>`)+[['#/me/ads','p-tag',TT('Mes annonces','My ads')],['#/me/orders','p-package',TT('Mes commandes','My orders')],['#/me/saved','cloche',TT('Recherches et alertes','Searches and alerts')],['#/me/mesures','p-ruler',TT('Mes mensurations','My measurements')],['#/pro','boutique',TT('Ma boutique','My shop')],['#/espacepro','p-identification-badge',TT('Espace Pro','Pro space')],['#/me/account','compte',TT('Paramètres du compte','Account settings')]].map(x=>`<a href="${x[0]}" role="menuitem">${ic(x[1])}${x[2]}</a>`).join('');
  m.classList.remove('hide');$('#accBtn').setAttribute('aria-expanded','true');});
 document.addEventListener('click',e=>{if(!e.target.closest('#amenu')||e.target.closest('a,button'))fermer();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){fermer();$('#mega').classList.remove('show');}});
-$('#hcart').addEventListener('click',()=>{const L=Object.keys(DB.cart||{}).filter(k=>cartCount(k)&&getShop(k));if(L.length===1){openCart(L[0]);return;}
- if(L.length){modal(`<h3 style="margin-top:0">${TT('Vos paniers','Your carts')}</h3><p class="mut">${TT('Chaque boutique livre séparément.','Each shop delivers separately.')}</p>${L.map(k=>`<button type="button" class="pline" data-pan="${k}"><span class="pl" style="background:${getShop(k).color}">${ico(getShop(k).logo)}</span><b>${esc(getShop(k).name)}</b><i>${cartCount(k)}</i>${ic('droite')}</button>`).join('')}`);$('#modal').onclick=e=>{const b=e.target.closest('[data-pan]');if(b){$('#modal').onclick=null;closeModal();openCart(b.dataset.pan);}};return;}
- modal(`<div class="pvide">${ic('panier')}<h3>${TT('Votre panier est vide','Your cart is empty')}</h3><p class="mut">${TT('Les produits des boutiques s’achètent en ligne, avec un paiement bloqué jusqu’à réception.','Shop products can be bought online, with payment held until delivery.')}</p><a class="btn" href="#/shops">${TT('Voir les boutiques','See the shops')}</a></div>`);});
 $('#hcat').addEventListener('click',()=>setTimeout(()=>$('#mega').classList.toggle('show')));
 new IntersectionObserver(e=>document.body.classList.toggle('defile',!e[0].isIntersecting)).observe($('#cnav'));
 
@@ -80,17 +77,17 @@ pageHome=function(){const N={};SC().forEach(a=>N[a.cat]=(N[a.cat]||0)+1);
   <form class="depot" id="depot" autocomplete="off"><h1>${TT('Vendez en 30 secondes, gratuitement','Sell in 30 seconds, for free')}</h1>
    <div class="dch"><label for="dq">${TT('Que vendez-vous ?','What are you selling?')}</label><div><input id="dq" maxlength="80" placeholder="${TT('iPhone 13, canapé, Hilux 2016…','iPhone 13, sofa, Hilux 2016…')}"><button type="submit" class="btn">${TT('Déposer','Post')}</button></div></div>
    <div class="dsu" id="dsu" aria-live="polite"></div></form>
-  <a class="af" href="#/pro"><span style="background-image:url(${IMG.tailor})"></span><b>${TT('Ouvrez votre boutique en ligne','Open your online shop')}</b><p>${TT('Votre mini-site, avec panier et paiement mobile.','Your own mini-site, with cart and mobile payment.')}</p></a>
+  <a class="af" href="#/pro"><span style="background-image:url(${IMG.tailor})"></span><b>${TT('Ouvrez votre boutique en ligne','Open your online shop')}</b><p>${TT('Une page à votre nom pour toutes vos annonces.','A page in your name for all your ads.')}</p></a>
   <a class="af s" href="#/s?c=vac"><span style="background-image:url(${IMG.lodge})"></span><b>${TT('Vos vacances au bord de l’eau','Your holidays by the water')}</b><p>${TT('Villas, lodges et appartements à réserver.','Villas, lodges and apartments to book.')}</p></a>
  </section>
  <section class="sect"><div class="sh"><h2>${TT('Parcourir les catégories','Browse categories')}</h2><button type="button" class="link" id="voirTout">${TT('Toutes les sous-catégories','All subcategories')}</button></div>
   <div class="index">${CATS.map(c=>`<div><a class="it" href="#/s?c=${c.k}${zq()}">${ico(c.e)}<b>${court(c)}</b><i>${N[c.k]||0}</i></a></div>`).join('')}</div></section>
+ <section class="sect"><div class="sh"><h2 id="fh"></h2><a class="link" href="#/s?feat=1${zq()}">${TT('Tout voir','See all')}</a></div><div class="grid vit" id="featGrid"></div></section>
  <section class="carte" aria-label="${TT('Carte des annonces','Ad map')}"><div class="ct"><h2>${TT('Où cherchez-vous ?','Where are you looking?')}</h2><p>${TT('Cliquez pour zoomer, glissez pour tourner.','Click to zoom, drag to turn.')}</p></div>
   <div class="zwrap"><div id="hzm"></div><div class="zpanel"><div id="hcty"></div><div id="hzp"></div></div></div></section>
+ <section class="sect"><div class="sh"><h2 id="rh"></h2></div><div class="grid" id="freshGrid"></div><div class="more"><button class="btn o" type="button" id="moreBtn">${TT('Afficher plus d’annonces','Show more ads')}</button></div></section>
  <section class="sect"><div class="sh"><h2>${TT('Trois espaces dédiés','Three dedicated spaces')}</h2></div><div class="esp">${[['#/neuf','newp',TT('Immobilier neuf','New homes'),TT('Sur plan ou clé en main.','Off-plan or turnkey.')],['#/auto','show',TT('Auto neuf','New cars'),TT('Concessions et financement.','Dealers and financing.')],['#/emploi','office',TT('Emploi','Jobs'),TT('Offres vérifiées, candidature en un clic.','Verified jobs, one-click application.')]].map(e=>`<a href="${e[0]}"><span style="background-image:url(${IMG[e[1]]})"></span><b>${e[2]}</b><p>${e[3]}</p></a>`).join('')}</div></section>
- <section class="sect"><div class="sh"><h2 id="fh"></h2><a class="link" href="#/s?feat=1${zq()}">${TT('Tout voir','See all')}</a></div><div class="grid vit" id="featGrid"></div></section>
- <section class="sect bq"><div class="sh"><h2>${TT('Boutiques à découvrir','Shops to discover')}</h2><a class="link" href="#/shops">${TT('Toutes les boutiques','All shops')}</a></div><div class="shops-grid">${shops.map(shopTile).join('')}</div></section>
- <section class="sect"><div class="sh"><h2 id="rh"></h2></div><div class="grid" id="freshGrid"></div><div class="more"><button class="btn o" type="button" id="moreBtn">${TT('Afficher plus d’annonces','Show more ads')}</button></div></section>`;
+ <section class="sect bq"><div class="sh"><h2>${TT('Boutiques de professionnels','Professional shops')}</h2><a class="link" href="#/shops">${TT('Toutes les boutiques','All shops')}</a></div><div class="shops-grid">${shops.map(shopTile).join('')}</div></section>`;
  $('#voirTout').addEventListener('click',()=>{window.scrollTo({top:0});setTimeout(()=>$('#mega').classList.add('show'));});
  const dq=$('#dq'),su=$('#dsu');const props=()=>{const ks=dq.value.trim().length>2?aiCats(dq.value).slice(0,3):[];su.innerHTML=ks.length?`<span>${TT('Publier dans','Post in')}</span>`+ks.map(k=>`<button type="button" data-sub="${k}">${ico(SUB[k].e)}${esc(Lg(SUB[k].n))}</button>`).join(''):'';return ks;};props();
  const vendre=k=>{SELL=newSell();const t=dq.value.trim();if(t.length>3)SELL.title=/^.[A-Z]/.test(t)?t:t[0].toUpperCase()+t.slice(1);if(k){SELL.sub=k;SELL.cat=SUB[k].cat;SELL.step='form';if(SELL.cat==='free')SELL.ptype=k==='swap'?'Troc':'Gratuit';}location.hash='#/sell';};

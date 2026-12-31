@@ -27,6 +27,7 @@ function historique(a){const H=histOf(a.sub);if(!H||!a.h)return'';const h=a.h,tp
  const q=s=>$(s,app),own=a.mine,sh=shopOf(a),vac=a.cat==='vac',sub=SUB[a.sub],st=adSt(id);
  const gal=q('#gal'),th=q('#thumbs'),fav=q('.pbox [data-fav]'),part=q('#shareBtn'),buy=q('#buyNow'),add=q('#addCart'),chat=q('#chatBtn'),offre=q('#offerBtn'),tel=q('#phoneBtn'),wa=q('.ilay a[href*="wa.me"]'),mes=q('#measBtn'),book=q('#book'),rep=q('#reportBtn'),ban=q('.dbanner'),media=q('.media4'),vin=q('#vinItem'),ask=q('[data-askhist]'),map=q('.gmap'),sim=app.querySelector(':scope>.sect');
  const liens=$$('.ilay a[href*="google.com/maps"],.ilay a[href*="v=map"]',app),mine=$$('.ilay a[href^="#/sell/edit"],.ilay a[href="#/me"]',app),gpl=q('.ilay a[href="#/gp"]');
+ const vues=((rep&&rep.parentElement.textContent.replace(/^.*?·/,'').match(/\d[\d\s\u00a0]*/))||[''])[0].trim();
  const vinTxt=vin?!!((a.a||{}).vin||a.vinr):0;
  const V=valeurs(a),C=[...CLES.map(k=>V.find(v=>v.k===k)),...V].filter((v,i,L)=>v&&v.v.length<=18&&!/^(Les deux|Both|Oui|Non|Yes|No|Autre|Other)$/i.test(v.v)&&L.indexOf(v)===i).slice(0,4),reste=V.filter(v=>!C.includes(v));
  const mult=fsOf(a.sub).filter(f=>f.t==='multi'&&Array.isArray((a.a||{})[f.k])&&a.a[f.k].length).map(f=>({l:Lg(f.l),L:a.a[f.k].map(v=>optLabel(f,v))}));
@@ -49,20 +50,21 @@ function historique(a){const H=histOf(a.sub);if(!H||!a.h)return'';const h=a.h,tp
  const p=document.createElement('aside');p.className='achat';p.innerHTML=`<div class="aban"></div><p class="ou">${esc(locTxt(a))}<span>${ago(a.d)}</span></p><h1>${esc(title(a))}</h1>
   <div class="prix">${priceTxt(a,1)}${a.p&&!vac&&!['jobs','gp','garde'].includes(a.cat)?` <em>${a.ptype==='Négociable'?TT('négociable','negotiable'):TT('prix ferme','fixed price')}</em>`:''}</div>
   ${a.p?`<details class="dev"><summary>${TT('soit environ','about')} ${fmt(a.p,cur)}${ic('bas')}</summary><div>${['XOF','GMD','EUR','USD'].filter(c=>c!==S.cur&&c!==cur).map(c=>`<span>${fmt(a.p,c)}</span>`).join('')}</div></details>`:''}
-  <div class="abook"></div><div class="act"></div><div class="cont"></div>
+  <div class="act"></div><div class="cont"></div>
   <${sh?`a href="#/shop/${sh.slug}"`:'div'} class="vend"><span class="avatar"${sh?` style="background:${sh.color}"`:''}>${sh?ico(sh.logo):esc(initials(a.seller.n))}</span><span><b>${esc(a.seller.n)}${a.seller.ver?ic('verifie'):''}</b><small>${sh?`${sh.rating}/5, ${sh.reviews} ${TT('avis','reviews')}`:`${a.seller.pro?TT('Professionnel','Business'):TT('Particulier','Private seller')} ${TT('depuis','since')} ${a.seller.since||2026}`}</small></span>${sh?ic('droite'):''}</${sh?'a':'div'}>
-  <div class="plis">${buy||book?pli(TT('Paiement protégé','Protected payment'),'',`<p>${vac?TT('Jaay4 Pay garde votre argent jusqu’à 24 h après votre arrivée.','Jaay4 Pay holds your money until 24 h after check-in.'):TT('Jaay4 Pay garde votre argent et ne le verse au vendeur qu’après réception.','Jaay4 Pay holds your money and pays the seller only after delivery.')}</p>`):''}${pli(TT('Conseils avant de payer','Tips before you pay'),'',`<ul>${conseils.map(c=>`<li>${c}</li>`).join('')}</ul>`)}</div>
-  <div class="ref"><span>${TT('Réf.','Ref.')} ${esc(a.id.toUpperCase())}</span></div>`;
+  <div class="plis">${book?pli(TT('Dates et réservation','Dates and booking'),'',`<div class="abook"></div>`):''}${buy&&a.cat!=='veh'?pli(TT('Acheter en ligne','Buy online'),'',`<p>${TT('Cette boutique accepte le paiement en ligne. L’argent n’est versé au vendeur qu’après réception.','This shop accepts online payment. The seller is paid only after delivery.')}</p><div class="enligne"></div>`):''}${pli(TT('Conseils avant de payer','Tips before you pay'),'',`<ul>${conseils.map(c=>`<li>${c}</li>`).join('')}</ul>`)}</div>
+  <div class="ref"><span>${TT('Réf.','Ref.')} ${esc(a.id.toUpperCase())}${vues?`, ${vues} ${TT('vues','views')}`:''}</span></div>`;
  const P=s=>$(s,p),bt=(b,c,h)=>{b.className=c;b.removeAttribute('style');if(h)b.innerHTML=h;return b;};
  if(ban)P('.aban').append(ban);if(book){book.className='';P('.abook').append(book);}
  const act=P('.act'),cont=P('.cont');
  if(own)mine.forEach((m,i)=>act.append(bt(m,i?'btn o':'btn',i?TT('Mes annonces','My ads'):TT('Modifier mon annonce','Edit my ad'))));
- if(buy){act.append(bt(buy,'btn',TT('Acheter maintenant','Buy now')),bt(add,'btn o',TT('Ajouter au panier','Add to cart')));}
- if(chat){if(buy||book)cont.append(bt(chat,'tu',ic('chat')+TT('Message','Message')));else act.append(bt(chat,'btn',TT('Écrire au vendeur','Message the seller')));}
- if(offre)act.append(bt(offre,'btn o',TT('Faire une offre','Make an offer')));
+ /* petites annonces : on contacte le vendeur ; l'achat en ligne reste une option repliée des boutiques */
+ if(chat)act.append(bt(chat,'btn',a.cat==='jobs'?TT('Écrire au recruteur','Message the recruiter'):['vac','svc','couture','garde','gp','free'].includes(a.cat)?TT('Écrire à l’annonceur','Message the advertiser'):TT('Écrire au vendeur','Message the seller')));
  if(mes)act.append(bt(mes,'btn o',TT('Envoyer mes mensurations','Send my measurements')));if(gpl)act.append(bt(gpl,'btn o',TT('Comparer les GP','Compare GPs')));
- if(tel){cont.append(bt(tel,'tu',ic('p-phone')+TT('Téléphone','Phone')));new MutationObserver(()=>{if(/\+22/.test(tel.textContent))tel.classList.add('num');}).observe(tel,{childList:true,subtree:true});}
+ if(tel){cont.append(bt(tel,'tu',ic('p-phone')+TT('Appeler','Call')));new MutationObserver(()=>{if(/\+22/.test(tel.textContent))tel.classList.add('num');}).observe(tel,{childList:true,subtree:true});}
  if(wa)cont.append(bt(wa,'tu',ic('p-whatsapp-logo-f')+'WhatsApp'));
+ if(offre)cont.append(bt(offre,'tu',ic('p-tag')+TT('Faire une offre','Make an offer')));
+ if(buy&&a.cat!=='veh'){const z=P('.enligne');z.append(bt(buy,'btn o',TT('Acheter en ligne','Buy online')),bt(add,'link',TT('Mettre de côté dans la boutique','Set aside in the shop')));}
  if(rep){rep.className='link';rep.removeAttribute('style');rep.textContent=TT('Signaler','Report');P('.ref').append(rep);}
 
  /* --- assemblage --- */
@@ -72,7 +74,7 @@ function historique(a){const H=histOf(a.sub);if(!H||!a.h)return'';const h=a.h,tp
  lay.className='annonce';lay.replaceChildren(g,p);
  const lire=$('[data-lire]',oh);if(lire)lire.onclick=()=>{$('.recit',oh).classList.remove('long');lire.remove();};
  if(sim)sim.classList.add('sim');
- const m=buy||(book&&$('#bGo',p))||chat;if(m&&!own&&!st){const b=document.createElement('div');b.className='abar';b.innerHTML=`<b>${priceTxt(a,1)}</b><button type="button" class="btn y">${buy?TT('Acheter','Buy'):book?TT('Réserver','Book'):TT('Écrire','Message')}</button>`;$('button',b).onclick=()=>book&&!buy?book.scrollIntoView({behavior:'smooth',block:'center'}):m.click();app.append(b);}
+ if(chat&&!own){const b=document.createElement('div');b.className='abar';b.innerHTML=`<b>${priceTxt(a,1)}</b><button type="button" class="btn y">${TT('Écrire','Message')}</button>`;$('button',b).onclick=()=>chat.click();app.append(b);}
 };}
 
 /* ---------- filtres repliables, tarifs en onglets ---------- */

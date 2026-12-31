@@ -60,3 +60,9 @@
 @media (max-width:600px){.grid,.pgrid,.sim .grid{gap:38px 14px}.card .cb{padding-top:12px;gap:3px}.card .pr{font-size:17px}.card .tl{font-size:15px}.card .sp,.card .ft{font-size:14px}.card .ft{flex-wrap:nowrap}.card .pr em{display:none}.index .it{padding:18px 0;gap:12px}.index .it b{font-size:16.5px}.coches{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.tier{padding:24px}}
 
 [data-r=s] .slay{margin-top:34px}[data-r=shop] .media4{margin:40px 0;gap:28px}[data-r=shop] .shero{margin:48px 0}[data-r=shop] .strust{margin:40px 0;gap:28px}[data-r=shop] .sban::after{content:"";position:absolute;inset:0;background:rgba(0,30,23,.42);pointer-events:none}[data-r=shop] .sban>*{z-index:1}
+
+/* petites annonces : contact d'abord */
+.enligne{display:grid;gap:14px;justify-items:center}.enligne .btn{width:100%}.pli .abook{margin-top:6px}.sell{white-space:nowrap}
+@media (max-width:1300px) and (min-width:901px){#sellLbl{display:none}.sell{padding:0 15px}}
+body:not([data-r=shop]) #cartFab{display:none!important}
+.pcard2 .btn.sc{background:none!important;color:var(--ink)!important;border:1.5px solid var(--inb)!important}.pcard2 .btn.sc:hover{background:var(--hov)!important}

@@ -1369,7 +1369,6 @@ footer{margin-top:40px}
    <div class="nwrap"><button class="hib" type="button" id="bellBtn" aria-label="Notifications"><svg class="ic"><use href="#i-cloche"/></svg><span class="badge hide" id="bellBadge"></span></button><div class="npop hide" id="npop"></div></div>
    <div class="uwrap desk"><button type="button" class="hacc" id="accBtn" aria-haspopup="menu" aria-expanded="false"><svg class="ic"><use href="#i-compte"/></svg><span id="userSlot"></span></button><div class="amenu hide" id="amenu" role="menu"></div></div>
    <button class="sell desk" type="button" id="sellBtn"><svg class="ic"><use href="#i-plus"/></svg><span id="sellLbl"></span></button>
-   <button type="button" class="hcart" id="hcart" aria-label="Panier"><span class="hi"><svg class="ic"><use href="#i-panier"/></svg><b class="badge" id="cartN">0</b></span><span id="cartT"></span></button>
   </div>
  </div>
  <div class="mega" id="mega"><div class="wrap" id="megaIn"></div></div>
@@ -4658,6 +4657,12 @@ footer{margin-top:clamp(60px,7vw,120px)}.fpop{background:var(--niayes);color:#ff
 @media (max-width:600px){.grid,.pgrid,.sim .grid{gap:38px 14px}.card .cb{padding-top:12px;gap:3px}.card .pr{font-size:17px}.card .tl{font-size:15px}.card .sp,.card .ft{font-size:14px}.card .ft{flex-wrap:nowrap}.card .pr em{display:none}.index .it{padding:18px 0;gap:12px}.index .it b{font-size:16.5px}.coches{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.tier{padding:24px}}
 
 [data-r=s] .slay{margin-top:34px}[data-r=shop] .media4{margin:40px 0;gap:28px}[data-r=shop] .shero{margin:48px 0}[data-r=shop] .strust{margin:40px 0;gap:28px}[data-r=shop] .sban::after{content:"";position:absolute;inset:0;background:rgba(0,30,23,.42);pointer-events:none}[data-r=shop] .sban>*{z-index:1}
+
+/* petites annonces : contact d'abord */
+.enligne{display:grid;gap:14px;justify-items:center}.enligne .btn{width:100%}.pli .abook{margin-top:6px}.sell{white-space:nowrap}
+@media (max-width:1300px) and (min-width:901px){#sellLbl{display:none}.sell{padding:0 15px}}
+body:not([data-r=shop]) #cartFab{display:none!important}
+.pcard2 .btn.sc{background:none!important;color:var(--ink)!important;border:1.5px solid var(--inb)!important}.pcard2 .btn.sc:hover{background:var(--hov)!important}
 </style><script>var T3=(()=>{var Va=Object.defineProperty;var Ah=Object.getOwnPropertyDescriptor;var Eh=Object.getOwnPropertyNames;var wh=Object.prototype.hasOwnProperty;var Rh=(i,t)=>{for(var e in t)Va(i,e,{get:t[e],enumerable:!0})},Ch=(i,t,e,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of Eh(t))!wh.call(i,s)&&s!==e&&Va(i,s,{get:()=>t[s],enumerable:!(n=Ah(t,s))||n.enumerable});return i};var Ih=i=>Ch(Va({},"__esModule",{value:!0}),i);var og={};Rh(og,{BufferGeometry:()=>Pe,Color:()=>Ot,CylinderGeometry:()=>cs,DirectionalLight:()=>vs,Float32BufferAttribute:()=>ne,HemisphereLight:()=>gs,InstancedMesh:()=>ss,LineBasicMaterial:()=>Ii,LineSegments:()=>rs,Matrix4:()=>Zt,Mesh:()=>Le,MeshBasicMaterial:()=>Ci,MeshLambertMaterial:()=>fs,PCFShadowMap:()=>ei,PerspectiveCamera:()=>Ee,PlaneGeometry:()=>ti,Raycaster:()=>ys,Scene:()=>Qi,ShadowMaterial:()=>ds,SphereGeometry:()=>hs,TorusGeometry:()=>us,Vector2:()=>Ft,Vector3:()=>O,WebGLRenderer:()=>Fa});/**
  * @license
  * Copyright 2010-2026 Three.js Authors
@@ -9074,7 +9079,7 @@ const zq=()=>S.zones.size?'&z='+encodeURIComponent(zStr(S.zones)):'';
 {const _rs=renderShell;renderShell=function(){_rs();const lb=$('#lbar');if(lb)lb.remove();
  $('#betaBar').textContent=TT('Version bêta : les paiements sont simulés et vos annonces restent sur cet appareil.','Beta version: payments are simulated and your ads stay on this device.');
  $('#utarifs').textContent=innerWidth<700?TT('Options Pro offertes','Free Pro options'):TT('Options Pro offertes au lancement','Pro options free at launch');
- $('#hf1').textContent=TT('Mes','My');$('#hf2').textContent=TT('Favoris','Favourites');$('#sellLbl').textContent=TT('Vendre','Sell');
+ $('#hf1').textContent=TT('Mes','My');$('#hf2').textContent=TT('Favoris','Favourites');$('#sellLbl').textContent=TT('Déposer une annonce','Post an ad');
  $('#hq').placeholder=innerWidth<700?TT('Que cherchez-vous ?','What are you looking for?'):TT('Rechercher une voiture, une villa, un téléphone…','Search for a car, a villa, a phone…');
  $('#cbar').innerHTML=`<button type="button" class="allcat" id="allcat">${ic('tout')}<span>${TT('Tout voir','See all')}</span></button>`+CATS.map(c=>`<a href="#/s?c=${c.k}" data-k="${c.k}">${ico(c.e)}<span>${court(c)}</span></a>`).join('');
  $('#megaIn').innerHTML=`<div class="mesp"><h4>${TT('Les espaces Jaay4','Jaay4 spaces')}</h4>${ESPACES().map(e=>`<a href="${e[0]}">${ic(e[1])}${e[2]}</a>`).join('')}</div><div class="mcol">${CATS.map(c=>`<div><h4 data-go="#/s?c=${c.k}">${ico(c.e)}${esc(Lg(c.n))}</h4>${c.s.map(s=>`<a href="#/s?c=${c.k}&sub=${s[0]}">${esc(Lg(s[1]))}</a>`).join('')}</div>`).join('')}</div>`;
@@ -9084,19 +9089,16 @@ const zq=()=>S.zones.size?'&z='+encodeURIComponent(zStr(S.zones)):'';
 function stripActif(){const k=S.route==='s'&&SP?SP.get('c'):null;$$('#cbar a').forEach(a=>{const on=a.dataset.k===k;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');});}
 {const _r=render;render=function(){_r();stripActif();entete();};}
 
-/* ---------- compte, panier ---------- */
+/* ---------- compte ---------- */
 function entete(){const u=$('#userSlot');if(!u)return;const n=DB.user?DB.user.name.split(' ')[0]:'';u.innerHTML=`<small>${n?TT('Bonjour, ','Hi, ')+esc(n):TT('Se connecter','Sign in')}</small><b>${TT('Compte','Account')}</b>`;
- let q=0,t=0;for(const s in DB.cart||{})for(const id in DB.cart[s]){const a=byId(id);if(a){q+=DB.cart[s][id];t+=a.p*DB.cart[s][id];}}$('#cartN').textContent=q;$('#cartT').textContent=fmt(t);$('#hcart').classList.toggle('vide',!q);}
-{const _b=badges;badges=function(){_b();entete();};const _c=cartFab;cartFab=function(){_c();const b=$('#cartFab');if(b)b.remove();entete();};}
+}
+{const _b=badges;badges=function(){_b();entete();};}
 const fermer=()=>{$('#amenu').classList.add('hide');$('#accBtn').setAttribute('aria-expanded','false');};
 $('#accBtn').addEventListener('click',e=>{e.stopPropagation();const m=$('#amenu'),h=!m.classList.contains('hide');if(h){fermer();return;}
  m.innerHTML=(DB.user?'':`<button type="button" class="btn y" data-login>${TT('Se connecter ou créer un compte','Sign in or create an account')}</button>`)+[['#/me/ads','p-tag',TT('Mes annonces','My ads')],['#/me/orders','p-package',TT('Mes commandes','My orders')],['#/me/saved','cloche',TT('Recherches et alertes','Searches and alerts')],['#/me/mesures','p-ruler',TT('Mes mensurations','My measurements')],['#/pro','boutique',TT('Ma boutique','My shop')],['#/espacepro','p-identification-badge',TT('Espace Pro','Pro space')],['#/me/account','compte',TT('Paramètres du compte','Account settings')]].map(x=>`<a href="${x[0]}" role="menuitem">${ic(x[1])}${x[2]}</a>`).join('');
  m.classList.remove('hide');$('#accBtn').setAttribute('aria-expanded','true');});
 document.addEventListener('click',e=>{if(!e.target.closest('#amenu')||e.target.closest('a,button'))fermer();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){fermer();$('#mega').classList.remove('show');}});
-$('#hcart').addEventListener('click',()=>{const L=Object.keys(DB.cart||{}).filter(k=>cartCount(k)&&getShop(k));if(L.length===1){openCart(L[0]);return;}
- if(L.length){modal(`<h3 style="margin-top:0">${TT('Vos paniers','Your carts')}</h3><p class="mut">${TT('Chaque boutique livre séparément.','Each shop delivers separately.')}</p>${L.map(k=>`<button type="button" class="pline" data-pan="${k}"><span class="pl" style="background:${getShop(k).color}">${ico(getShop(k).logo)}</span><b>${esc(getShop(k).name)}</b><i>${cartCount(k)}</i>${ic('droite')}</button>`).join('')}`);$('#modal').onclick=e=>{const b=e.target.closest('[data-pan]');if(b){$('#modal').onclick=null;closeModal();openCart(b.dataset.pan);}};return;}
- modal(`<div class="pvide">${ic('panier')}<h3>${TT('Votre panier est vide','Your cart is empty')}</h3><p class="mut">${TT('Les produits des boutiques s’achètent en ligne, avec un paiement bloqué jusqu’à réception.','Shop products can be bought online, with payment held until delivery.')}</p><a class="btn" href="#/shops">${TT('Voir les boutiques','See the shops')}</a></div>`);});
 $('#hcat').addEventListener('click',()=>setTimeout(()=>$('#mega').classList.toggle('show')));
 new IntersectionObserver(e=>document.body.classList.toggle('defile',!e[0].isIntersecting)).observe($('#cnav'));
 
@@ -9122,17 +9124,17 @@ pageHome=function(){const N={};SC().forEach(a=>N[a.cat]=(N[a.cat]||0)+1);
   <form class="depot" id="depot" autocomplete="off"><h1>${TT('Vendez en 30 secondes, gratuitement','Sell in 30 seconds, for free')}</h1>
    <div class="dch"><label for="dq">${TT('Que vendez-vous ?','What are you selling?')}</label><div><input id="dq" maxlength="80" placeholder="${TT('iPhone 13, canapé, Hilux 2016…','iPhone 13, sofa, Hilux 2016…')}"><button type="submit" class="btn">${TT('Déposer','Post')}</button></div></div>
    <div class="dsu" id="dsu" aria-live="polite"></div></form>
-  <a class="af" href="#/pro"><span style="background-image:url(${IMG.tailor})"></span><b>${TT('Ouvrez votre boutique en ligne','Open your online shop')}</b><p>${TT('Votre mini-site, avec panier et paiement mobile.','Your own mini-site, with cart and mobile payment.')}</p></a>
+  <a class="af" href="#/pro"><span style="background-image:url(${IMG.tailor})"></span><b>${TT('Ouvrez votre boutique en ligne','Open your online shop')}</b><p>${TT('Une page à votre nom pour toutes vos annonces.','A page in your name for all your ads.')}</p></a>
   <a class="af s" href="#/s?c=vac"><span style="background-image:url(${IMG.lodge})"></span><b>${TT('Vos vacances au bord de l’eau','Your holidays by the water')}</b><p>${TT('Villas, lodges et appartements à réserver.','Villas, lodges and apartments to book.')}</p></a>
  </section>
  <section class="sect"><div class="sh"><h2>${TT('Parcourir les catégories','Browse categories')}</h2><button type="button" class="link" id="voirTout">${TT('Toutes les sous-catégories','All subcategories')}</button></div>
   <div class="index">${CATS.map(c=>`<div><a class="it" href="#/s?c=${c.k}${zq()}">${ico(c.e)}<b>${court(c)}</b><i>${N[c.k]||0}</i></a></div>`).join('')}</div></section>
+ <section class="sect"><div class="sh"><h2 id="fh"></h2><a class="link" href="#/s?feat=1${zq()}">${TT('Tout voir','See all')}</a></div><div class="grid vit" id="featGrid"></div></section>
  <section class="carte" aria-label="${TT('Carte des annonces','Ad map')}"><div class="ct"><h2>${TT('Où cherchez-vous ?','Where are you looking?')}</h2><p>${TT('Cliquez pour zoomer, glissez pour tourner.','Click to zoom, drag to turn.')}</p></div>
   <div class="zwrap"><div id="hzm"></div><div class="zpanel"><div id="hcty"></div><div id="hzp"></div></div></div></section>
+ <section class="sect"><div class="sh"><h2 id="rh"></h2></div><div class="grid" id="freshGrid"></div><div class="more"><button class="btn o" type="button" id="moreBtn">${TT('Afficher plus d’annonces','Show more ads')}</button></div></section>
  <section class="sect"><div class="sh"><h2>${TT('Trois espaces dédiés','Three dedicated spaces')}</h2></div><div class="esp">${[['#/neuf','newp',TT('Immobilier neuf','New homes'),TT('Sur plan ou clé en main.','Off-plan or turnkey.')],['#/auto','show',TT('Auto neuf','New cars'),TT('Concessions et financement.','Dealers and financing.')],['#/emploi','office',TT('Emploi','Jobs'),TT('Offres vérifiées, candidature en un clic.','Verified jobs, one-click application.')]].map(e=>`<a href="${e[0]}"><span style="background-image:url(${IMG[e[1]]})"></span><b>${e[2]}</b><p>${e[3]}</p></a>`).join('')}</div></section>
- <section class="sect"><div class="sh"><h2 id="fh"></h2><a class="link" href="#/s?feat=1${zq()}">${TT('Tout voir','See all')}</a></div><div class="grid vit" id="featGrid"></div></section>
- <section class="sect bq"><div class="sh"><h2>${TT('Boutiques à découvrir','Shops to discover')}</h2><a class="link" href="#/shops">${TT('Toutes les boutiques','All shops')}</a></div><div class="shops-grid">${shops.map(shopTile).join('')}</div></section>
- <section class="sect"><div class="sh"><h2 id="rh"></h2></div><div class="grid" id="freshGrid"></div><div class="more"><button class="btn o" type="button" id="moreBtn">${TT('Afficher plus d’annonces','Show more ads')}</button></div></section>`;
+ <section class="sect bq"><div class="sh"><h2>${TT('Boutiques de professionnels','Professional shops')}</h2><a class="link" href="#/shops">${TT('Toutes les boutiques','All shops')}</a></div><div class="shops-grid">${shops.map(shopTile).join('')}</div></section>`;
  $('#voirTout').addEventListener('click',()=>{window.scrollTo({top:0});setTimeout(()=>$('#mega').classList.add('show'));});
  const dq=$('#dq'),su=$('#dsu');const props=()=>{const ks=dq.value.trim().length>2?aiCats(dq.value).slice(0,3):[];su.innerHTML=ks.length?`<span>${TT('Publier dans','Post in')}</span>`+ks.map(k=>`<button type="button" data-sub="${k}">${ico(SUB[k].e)}${esc(Lg(SUB[k].n))}</button>`).join(''):'';return ks;};props();
  const vendre=k=>{SELL=newSell();const t=dq.value.trim();if(t.length>3)SELL.title=/^.[A-Z]/.test(t)?t:t[0].toUpperCase()+t.slice(1);if(k){SELL.sub=k;SELL.cat=SUB[k].cat;SELL.step='form';if(SELL.cat==='free')SELL.ptype=k==='swap'?'Troc':'Gratuit';}location.hash='#/sell';};
@@ -9178,6 +9180,7 @@ function historique(a){const H=histOf(a.sub);if(!H||!a.h)return'';const h=a.h,tp
  const q=s=>$(s,app),own=a.mine,sh=shopOf(a),vac=a.cat==='vac',sub=SUB[a.sub],st=adSt(id);
  const gal=q('#gal'),th=q('#thumbs'),fav=q('.pbox [data-fav]'),part=q('#shareBtn'),buy=q('#buyNow'),add=q('#addCart'),chat=q('#chatBtn'),offre=q('#offerBtn'),tel=q('#phoneBtn'),wa=q('.ilay a[href*="wa.me"]'),mes=q('#measBtn'),book=q('#book'),rep=q('#reportBtn'),ban=q('.dbanner'),media=q('.media4'),vin=q('#vinItem'),ask=q('[data-askhist]'),map=q('.gmap'),sim=app.querySelector(':scope>.sect');
  const liens=$$('.ilay a[href*="google.com/maps"],.ilay a[href*="v=map"]',app),mine=$$('.ilay a[href^="#/sell/edit"],.ilay a[href="#/me"]',app),gpl=q('.ilay a[href="#/gp"]');
+ const vues=((rep&&rep.parentElement.textContent.replace(/^.*?·/,'').match(/\d[\d\s\u00a0]*/))||[''])[0].trim();
  const vinTxt=vin?!!((a.a||{}).vin||a.vinr):0;
  const V=valeurs(a),C=[...CLES.map(k=>V.find(v=>v.k===k)),...V].filter((v,i,L)=>v&&v.v.length<=18&&!/^(Les deux|Both|Oui|Non|Yes|No|Autre|Other)$/i.test(v.v)&&L.indexOf(v)===i).slice(0,4),reste=V.filter(v=>!C.includes(v));
  const mult=fsOf(a.sub).filter(f=>f.t==='multi'&&Array.isArray((a.a||{})[f.k])&&a.a[f.k].length).map(f=>({l:Lg(f.l),L:a.a[f.k].map(v=>optLabel(f,v))}));
@@ -9200,20 +9203,21 @@ function historique(a){const H=histOf(a.sub);if(!H||!a.h)return'';const h=a.h,tp
  const p=document.createElement('aside');p.className='achat';p.innerHTML=`<div class="aban"></div><p class="ou">${esc(locTxt(a))}<span>${ago(a.d)}</span></p><h1>${esc(title(a))}</h1>
   <div class="prix">${priceTxt(a,1)}${a.p&&!vac&&!['jobs','gp','garde'].includes(a.cat)?` <em>${a.ptype==='Négociable'?TT('négociable','negotiable'):TT('prix ferme','fixed price')}</em>`:''}</div>
   ${a.p?`<details class="dev"><summary>${TT('soit environ','about')} ${fmt(a.p,cur)}${ic('bas')}</summary><div>${['XOF','GMD','EUR','USD'].filter(c=>c!==S.cur&&c!==cur).map(c=>`<span>${fmt(a.p,c)}</span>`).join('')}</div></details>`:''}
-  <div class="abook"></div><div class="act"></div><div class="cont"></div>
+  <div class="act"></div><div class="cont"></div>
   <${sh?`a href="#/shop/${sh.slug}"`:'div'} class="vend"><span class="avatar"${sh?` style="background:${sh.color}"`:''}>${sh?ico(sh.logo):esc(initials(a.seller.n))}</span><span><b>${esc(a.seller.n)}${a.seller.ver?ic('verifie'):''}</b><small>${sh?`${sh.rating}/5, ${sh.reviews} ${TT('avis','reviews')}`:`${a.seller.pro?TT('Professionnel','Business'):TT('Particulier','Private seller')} ${TT('depuis','since')} ${a.seller.since||2026}`}</small></span>${sh?ic('droite'):''}</${sh?'a':'div'}>
-  <div class="plis">${buy||book?pli(TT('Paiement protégé','Protected payment'),'',`<p>${vac?TT('Jaay4 Pay garde votre argent jusqu’à 24 h après votre arrivée.','Jaay4 Pay holds your money until 24 h after check-in.'):TT('Jaay4 Pay garde votre argent et ne le verse au vendeur qu’après réception.','Jaay4 Pay holds your money and pays the seller only after delivery.')}</p>`):''}${pli(TT('Conseils avant de payer','Tips before you pay'),'',`<ul>${conseils.map(c=>`<li>${c}</li>`).join('')}</ul>`)}</div>
-  <div class="ref"><span>${TT('Réf.','Ref.')} ${esc(a.id.toUpperCase())}</span></div>`;
+  <div class="plis">${book?pli(TT('Dates et réservation','Dates and booking'),'',`<div class="abook"></div>`):''}${buy&&a.cat!=='veh'?pli(TT('Acheter en ligne','Buy online'),'',`<p>${TT('Cette boutique accepte le paiement en ligne. L’argent n’est versé au vendeur qu’après réception.','This shop accepts online payment. The seller is paid only after delivery.')}</p><div class="enligne"></div>`):''}${pli(TT('Conseils avant de payer','Tips before you pay'),'',`<ul>${conseils.map(c=>`<li>${c}</li>`).join('')}</ul>`)}</div>
+  <div class="ref"><span>${TT('Réf.','Ref.')} ${esc(a.id.toUpperCase())}${vues?`, ${vues} ${TT('vues','views')}`:''}</span></div>`;
  const P=s=>$(s,p),bt=(b,c,h)=>{b.className=c;b.removeAttribute('style');if(h)b.innerHTML=h;return b;};
  if(ban)P('.aban').append(ban);if(book){book.className='';P('.abook').append(book);}
  const act=P('.act'),cont=P('.cont');
  if(own)mine.forEach((m,i)=>act.append(bt(m,i?'btn o':'btn',i?TT('Mes annonces','My ads'):TT('Modifier mon annonce','Edit my ad'))));
- if(buy){act.append(bt(buy,'btn',TT('Acheter maintenant','Buy now')),bt(add,'btn o',TT('Ajouter au panier','Add to cart')));}
- if(chat){if(buy||book)cont.append(bt(chat,'tu',ic('chat')+TT('Message','Message')));else act.append(bt(chat,'btn',TT('Écrire au vendeur','Message the seller')));}
- if(offre)act.append(bt(offre,'btn o',TT('Faire une offre','Make an offer')));
+ /* petites annonces : on contacte le vendeur ; l'achat en ligne reste une option repliée des boutiques */
+ if(chat)act.append(bt(chat,'btn',a.cat==='jobs'?TT('Écrire au recruteur','Message the recruiter'):['vac','svc','couture','garde','gp','free'].includes(a.cat)?TT('Écrire à l’annonceur','Message the advertiser'):TT('Écrire au vendeur','Message the seller')));
  if(mes)act.append(bt(mes,'btn o',TT('Envoyer mes mensurations','Send my measurements')));if(gpl)act.append(bt(gpl,'btn o',TT('Comparer les GP','Compare GPs')));
- if(tel){cont.append(bt(tel,'tu',ic('p-phone')+TT('Téléphone','Phone')));new MutationObserver(()=>{if(/\+22/.test(tel.textContent))tel.classList.add('num');}).observe(tel,{childList:true,subtree:true});}
+ if(tel){cont.append(bt(tel,'tu',ic('p-phone')+TT('Appeler','Call')));new MutationObserver(()=>{if(/\+22/.test(tel.textContent))tel.classList.add('num');}).observe(tel,{childList:true,subtree:true});}
  if(wa)cont.append(bt(wa,'tu',ic('p-whatsapp-logo-f')+'WhatsApp'));
+ if(offre)cont.append(bt(offre,'tu',ic('p-tag')+TT('Faire une offre','Make an offer')));
+ if(buy&&a.cat!=='veh'){const z=P('.enligne');z.append(bt(buy,'btn o',TT('Acheter en ligne','Buy online')),bt(add,'link',TT('Mettre de côté dans la boutique','Set aside in the shop')));}
  if(rep){rep.className='link';rep.removeAttribute('style');rep.textContent=TT('Signaler','Report');P('.ref').append(rep);}
 
  /* --- assemblage --- */
@@ -9223,7 +9227,7 @@ function historique(a){const H=histOf(a.sub);if(!H||!a.h)return'';const h=a.h,tp
  lay.className='annonce';lay.replaceChildren(g,p);
  const lire=$('[data-lire]',oh);if(lire)lire.onclick=()=>{$('.recit',oh).classList.remove('long');lire.remove();};
  if(sim)sim.classList.add('sim');
- const m=buy||(book&&$('#bGo',p))||chat;if(m&&!own&&!st){const b=document.createElement('div');b.className='abar';b.innerHTML=`<b>${priceTxt(a,1)}</b><button type="button" class="btn y">${buy?TT('Acheter','Buy'):book?TT('Réserver','Book'):TT('Écrire','Message')}</button>`;$('button',b).onclick=()=>book&&!buy?book.scrollIntoView({behavior:'smooth',block:'center'}):m.click();app.append(b);}
+ if(chat&&!own){const b=document.createElement('div');b.className='abar';b.innerHTML=`<b>${priceTxt(a,1)}</b><button type="button" class="btn y">${TT('Écrire','Message')}</button>`;$('button',b).onclick=()=>chat.click();app.append(b);}
 };}
 
 /* ---------- filtres repliables, tarifs en onglets ---------- */
