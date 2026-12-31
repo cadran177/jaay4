@@ -19,13 +19,13 @@ s=un(r'<main id="app" class="wrap">','<main id="app" class="wrap" tabindex="-1">
 s=un(r'<meta name="theme-color" content="[^"]*">','<meta name="theme-color" content="#004d3d">',s)
 # 3. police + styles
 f=base64.b64encode((H/'mona-sans.woff2').read_bytes()).decode()
-css="@font-face{font-family:'Mona Sans';src:url(data:font/woff2;base64,"+f+") format('woff2');font-weight:200 900;font-stretch:75% 125%;font-display:swap}\n"+L('style.css')
+css="@font-face{font-family:'Mona Sans';src:url(data:font/woff2;base64,"+f+") format('woff2');font-weight:200 900;font-stretch:75% 125%;font-display:swap}\n"+L('style.css')+L('epure.css')
 s=un(r'</head>','<style>'+css+'</style>\n</head>',s)
 i=s.rfind('<style>',0,s.index("@font-face{font-family:'Mona Sans'"));bloc=s[i:s.index('</style>\n</head>')+8]
 # les styles du corps d'origine arrivent après : on place les nôtres en dernier
 s=s.replace(bloc,'')
 # 4. scripts, juste avant l'initialisation
 m=re.search(r'<script>\s*/\* =+ INIT =+ \*/',s);assert m,'INIT introuvable'
-js='\n'.join(L(n) for n in ['icones.js','app.js','carte3d.js'])
+js='\n'.join(L(n) for n in ['icones.js','app.js','annonce.js','carte3d.js'])
 s=s[:m.start()]+bloc+'<script>'+L('three.min.js').replace('</script','<\\/script')+'</script>\n<script>\n'+js+'</script>\n'+s[m.start():]
 (H.parent/'nouveau.html').write_text(s,encoding='utf8');print('nouveau.html',round(len(s.encode())/1e6,2),'Mo')

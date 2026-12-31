@@ -4,6 +4,7 @@
 Après un changement dans `index.html` ou ici : `python3 refonte/build.py`.
 
 - `style.css` : couleurs, typographie, mise en page
+- `epure.css`, `annonce.js` : page d'annonce, onglets, replis et espacements
 - `coque.html` : en-tête et bandeau des catégories
 - `app.js` : accueil, cartes d'annonces, panier, conversion des emojis en icônes
 - `carte3d.js` : carte 3D (three.js)

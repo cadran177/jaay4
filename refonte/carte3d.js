@@ -71,7 +71,7 @@ ZoneMap=function(root,panel,o){
       x+=du*Math.cos(az)+dv*Math.sin(az);z+=-du*Math.sin(az)+dv*Math.cos(az);d*=k;}return{x,z,d,e};}
   const recadrer=()=>{if(PTS.length&&sz[0]>1&&!anim)Object.assign(V3,cadrer(PTS,V3.s));};
   function taille(){const w=root.clientWidth,h=root.clientHeight;if(!w||!h)return;if(sz[0]!==w||sz[1]!==h){sz=[w,h];R.setSize(w,h,false);}
-    marge=home&&w>900?Math.min(panel.offsetWidth+56,w*.45):0;cam.aspect=w/h;marge?cam.setViewOffset(w,h,marge/2,0,w,h):cam.clearViewOffset();cam.updateProjectionMatrix();recadrer();sale(true);}
+    marge=home&&w>900?Math.min(root.getBoundingClientRect().right-panel.parentElement.getBoundingClientRect().left+12,w*.48):0;cam.aspect=w/h;marge?cam.setViewOffset(w,h,marge/2,0,w,h):cam.clearViewOffset();cam.updateProjectionMatrix();recadrer();sale(true);}
   function placer(){camera(V3.x,V3.z,V3.d,V3.s);
     const e=V3.e*.62;sun.position.set(V3.x-e*1.1,e*1.35,V3.z-e*.75);sun.target.position.set(V3.x,0,V3.z);sun.target.updateMatrixWorld();const c=sun.shadow.camera;c.left=c.bottom=-e*1.15;c.right=c.top=e*1.15;c.near=e*.2;c.far=e*4.5;c.updateProjectionMatrix();sun.shadow.normalBias=V3.s*.35;sun.shadow.bias=-.0006;}
 
